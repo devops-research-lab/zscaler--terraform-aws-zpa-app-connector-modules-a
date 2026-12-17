@@ -1,103 +1,86 @@
 name: Terraform checks
-on: [push, pull_request]
-
 jobs:
   terraform-linter:
     runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v3
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
+    - name: Terraform Format
+      id: fmt
+      run: terraform fmt -check -recursive
+    - name: Terraform Init
+      id: init-bastion
+      run: "cd modules/terraform-zsac-bastion-aws\nterraform init   \n"
+    - name: Terraform Validate
+      id: validate-bastion
+      run: 'cd modules/terraform-zsac-bastion-aws
 
-    steps:      
-      - name: Checkout
-        uses: actions/checkout@v3
+        terraform validate -no-color
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+        '
+    - name: Terraform Init
+      id: init-zsac-acvm
+      run: "cd modules/terraform-zsac-acvm-aws\nterraform init   \n"
+    - name: Terraform Validate
+      id: validate-zsac-acvm
+      run: 'cd modules/terraform-zsac-acvm-aws
 
-      - name: Terraform Format
-        id: fmt
-        run: terraform fmt -check -recursive
+        terraform validate -no-color
 
-      - name: Terraform Init
-        id: init-bastion
-        run: |
-          cd modules/terraform-zsac-bastion-aws
-          terraform init   
+        '
+    - name: Terraform Init
+      id: init-zsac-asg-aws
+      run: "cd modules/terraform-zsac-asg-aws\nterraform init   \n"
+    - name: Terraform Validate
+      id: validate-zsac-asg-aws
+      run: 'cd modules/terraform-zsac-asg-aws
 
-      - name: Terraform Validate
-        id: validate-bastion
-        run: |
-          cd modules/terraform-zsac-bastion-aws
-          terraform validate -no-color
+        terraform validate -no-color
 
-      - name: Terraform Init
-        id: init-zsac-acvm
-        run: |
-          cd modules/terraform-zsac-acvm-aws
-          terraform init   
+        '
+    - name: Terraform Init
+      id: init-zsac-iam-aws
+      run: "cd modules/terraform-zsac-iam-aws\nterraform init   \n"
+    - name: Terraform Validate
+      id: validate-zsac-iam-aws
+      run: 'cd modules/terraform-zsac-iam-aws
 
-      - name: Terraform Validate
-        id: validate-zsac-acvm
-        run: |
-          cd modules/terraform-zsac-acvm-aws
-          terraform validate -no-color
+        terraform validate -no-color
 
-      - name: Terraform Init
-        id: init-zsac-asg-aws
-        run: |
-          cd modules/terraform-zsac-asg-aws
-          terraform init   
+        '
+    - name: Terraform Init
+      id: init-zsac-network-aws
+      run: "cd modules/terraform-zsac-network-aws\nterraform init   \n"
+    - name: Terraform Validate
+      id: validate-zsac-network-aws
+      run: 'cd modules/terraform-zsac-network-aws
 
-      - name: Terraform Validate
-        id: validate-zsac-asg-aws
-        run: |
-          cd modules/terraform-zsac-asg-aws
-          terraform validate -no-color
+        terraform validate -no-color
 
-      - name: Terraform Init
-        id: init-zsac-iam-aws
-        run: |
-          cd modules/terraform-zsac-iam-aws
-          terraform init   
+        '
+    - name: Terraform Init
+      id: init-zpa-app-connector-group
+      run: "cd modules/terraform-zpa-app-connector-group\nterraform init   \n"
+    - name: Terraform Validate
+      id: validate-zpa-app-connector-group
+      run: 'cd modules/terraform-zpa-app-connector-group
 
-      - name: Terraform Validate
-        id: validate-zsac-iam-aws
-        run: |
-          cd modules/terraform-zsac-iam-aws
-          terraform validate -no-color
+        terraform validate -no-color
 
-      - name: Terraform Init
-        id: init-zsac-network-aws
-        run: |
-          cd modules/terraform-zsac-network-aws
-          terraform init   
+        '
+    - name: Terraform Init
+      id: init-zpa-provisioning-key
+      run: "cd modules/terraform-zpa-provisioning-key\nterraform init   \n"
+    - name: Terraform Validate
+      id: validate-zpa-provisioning-key
+      run: 'cd modules/terraform-zpa-provisioning-key
 
-      - name: Terraform Validate
-        id: validate-zsac-network-aws
-        run: |
-          cd modules/terraform-zsac-network-aws
-          terraform validate -no-color
-  
-      - name: Terraform Init
-        id: init-zpa-app-connector-group
-        run: |
-          cd modules/terraform-zpa-app-connector-group
-          terraform init   
+        terraform validate -no-color
 
-      - name: Terraform Validate
-        id: validate-zpa-app-connector-group
-        run: |
-          cd modules/terraform-zpa-app-connector-group
-          terraform validate -no-color
-
-      - name: Terraform Init
-        id: init-zpa-provisioning-key
-        run: |
-          cd modules/terraform-zpa-provisioning-key
-          terraform init   
-  
-      - name: Terraform Validate
-        id: validate-zpa-provisioning-key
-        run: |
-          cd modules/terraform-zpa-provisioning-key
-          terraform validate -no-color
-  
-    
+        '
+'on':
+  push: null
+  pull_request: null
+  workflow_dispatch: null
